@@ -1,0 +1,57 @@
+h1 {
+    color: black;
+}
+i{
+    color: red;
+}
+
+.form-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.6s ease-in-out;
+    height: 400px ;
+    padding: 0 75px;
+
+}
+
+.container {
+    display: flex;
+    background-color: aliceblue;
+    position: relative;
+    overflow: hidden;
+    width: 768px;
+    max-width: 100%;
+    min-height: 480px;
+}
+
+.container-left {
+    width: 50%;
+}
+.container-right {
+    background-color: #cdd5fd;
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.login-image{
+    
+    height: auto;
+    max-width: 95%;
+}
+input {
+    padding: 12px 15px;
+    margin: 8px 0;
+    width: 100%;
+}
+
+button{
+    margin-top: 5px;
+    background-color: #637dff;
+    border-radius: 20px;
+    height: 30px;
+    width: 25%;
+    color: white;
+}

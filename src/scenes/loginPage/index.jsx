@@ -1,33 +1,54 @@
 import './index.css'
 import Logo from '../../assets/login-cover.png'
+import { useState } from 'react';
 const LoginPage = () => {
-    const username = "abc"
-    const password = "abc"
+    const username = "abc";
+    const password = "abc";
 
-    const onclick = async (values) => {
-        if (username == values.username && password == values.password){
+    const [usernameInput, setUsernameInput] = useState("");
+    const [passwordInput, setPasswordInput] = useState("");
+
+    console.log(usernameInput);
+    console.log(passwordInput); 
+
+    const onclick = async () => {
+        if (username == usernameInput && password == passwordInput){
             console.log("logged in");
-        } else { 
-            console.log("inccorect username or password");
+        } else {
+            console.log("incorrect username or password");
         } 
     }
 
     return(
-        <div class="container">
-            <div class="container-left"> 
-                <div class="form-container">
+        <div className="container">
+            <div className="container-left"> 
+                <div className="form-container">
                     <h1>Sign in</h1>
                         <a href="#" className="social">
-                            <i class="fab fa-google-plus-g"></i>
+                            <i className="fab fa-google-plus-g"></i>
                         </a>
-                    <input type="username"placeholder="Username" name="username" required />
-                    <input type="password" placeholder="Password" name="password" required />
+                    <input 
+                        type="username" 
+                        placeholder="Username" 
+                        name="username"
+                        value={usernameInput} 
+                        onChange={(e) => setUsernameInput(e.target.value)} 
+                        required
+                    />
+                    <input 
+                        type="password" 
+                        placeholder="Password" 
+                        name="password" 
+                        value={passwordInput} 
+                        onChange={(e) => setPasswordInput(e.target.value)} 
+                        required 
+                    />
 
-                    <button onclick ={onclick()} >Login</button>
+                    <button onClick={onclick}>Login</button>
                 </div>
             </div>
-            <div class="container-right">
-                <img class="login-image" src={Logo} alt="Logo" />;
+            <div className="container-right">
+                <img className="login-image" src={Logo} alt="Logo" />
             </div>
         </div>
     );
